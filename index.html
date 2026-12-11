@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanidhya Koranne · Python Backend Engineer</title>
+<meta name="description" content="Sanidhya Koranne, Python backend engineer and team lead. Django, DRF, FastAPI, PostgreSQL, Redis, Celery, LLM integrations. Indore, India. Open to remote.">
+<meta property="og:title" content="Sanidhya Koranne · Python Backend Engineer">
+<meta property="og:description" content="4.5 years building production backends: ~5s → 109ms API latency, LLM matching, Playwright pipelines at scale, a multi-tenant SaaS built solo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbfa; --surface:#ffffff; --text:#16181d; --muted:#5b616e; --line:#e6e6e3;
+  --accent:#2f5bd3; --accent-soft:#eaf0ff; --good:#127a4a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --surface:#161920; --text:#eceef2; --muted:#9aa1ae; --line:#262a33;
+    --accent:#7ea2ff; --accent-soft:#1b2440; --good:#4cc98a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --surface:#161920; --text:#eceef2; --muted:#9aa1ae; --line:#262a33;
+  --accent:#7ea2ff; --accent-soft:#1b2440; --good:#4cc98a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.logo{font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.links{display:flex;gap:18px;font-size:14px}
+.links a{color:var(--muted)}
+.links a:hover{color:var(--text);text-decoration:none}
+@media (max-width:620px){.links .hide-sm{display:none}}
+header{padding:72px 0 48px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent);padding:5px 12px;border-radius:999px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;letter-spacing:-.035em;margin:18px 0 14px;font-weight:800}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:680px;margin:0 0 28px}
+.lead b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0f1115}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0f1115}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:44px 0 0}
+.stat{background:var(--surface);padding:20px}
+.stat .n{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.stat .l{font-size:13px;color:var(--muted);line-height:1.4}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 24px;font-weight:600}
+.job{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.when{font-size:14px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.job h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.job .co{color:var(--muted);font-size:15px;margin:2px 0 10px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin:5px 0}
+.job li b{font-weight:600}
+@media (max-width:620px){.job{grid-template-columns:1fr;gap:6px}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:720px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card .tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px;align-self:flex-start;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.02em}
+.card p{color:var(--muted);margin:0 0 14px}
+.card ul{margin:0 0 16px;padding-left:18px;font-size:15px}
+.card li{margin:4px 0}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:720px){.skills{grid-template-columns:1fr}}
+.skills h4{margin:0 0 10px;font-size:15px}
+.note{background:var(--accent-soft);border-radius:12px;padding:16px 18px;font-size:15px;margin-top:22px}
+footer{padding:56px 0 72px;border-top:1px solid var(--line)}
+footer h2{margin-bottom:12px}
+.big{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.03em;margin:0 0 20px}
+.toggle{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 9px;cursor:pointer;font:inherit;font-size:13px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">Sanidhya Koranne</a>
+  <div class="links">
+    <a href="#work">Experience</a>
+    <a href="#projects">Projects</a>
+    <a class="hide-sm" href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <button class="toggle" id="t" aria-label="Toggle theme">◐</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <span class="pill">Available immediately · open to remote</span>
+  <h1>Sanidhya Koranne</h1>
+  <p class="lead">Python backend engineer and team lead with <b>4.5 years</b> of shipping production systems in <b>Django, FastAPI and PostgreSQL</b>. I make slow APIs fast, wire LLMs into real products, and build data pipelines that run every day without babysitting.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:paracammando123@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/sanidhya49/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Bismarck49" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">5s → 109ms</div><div class="l">API latency after query &amp; caching redesign</div></div>
+    <div class="stat"><div class="n">740 → 2</div><div class="l">database queries per request</div></div>
+    <div class="stat"><div class="n">~80%</div><div class="l">less manual CV screening with LLM matching</div></div>
+    <div class="stat"><div class="n">3×</div><div class="l">Employee of the Quarter</div></div>
+  </div>
+</header>
+
+<section id="work">
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="when">Oct 2026 – now</div>
+    <div>
+      <h3>Backend Team Lead</h3>
+      <div class="co">Savvyo · social media startup</div>
+      <ul>
+        <li>Lead the backend team of Python and Go engineers; own API contracts and code review standards.</li>
+        <li>Built the media pipeline: <b>direct-to-S3 uploads</b> with async Celery processing, so no file bytes pass through API servers.</li>
+        <li>Built an <b>idempotent, retry-safe</b> post creation API: zero duplicate posts on network retries.</li>
+        <li>Prototyped a GenAI avatar service with FastAPI and Gemini on Vertex AI, deployed on Azure.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">Sep 2023 – Sep 2026</div>
+    <div>
+      <h3>Software Developer</h3>
+      <div class="co">American Chase LLP · US payroll &amp; workforce platform</div>
+      <ul>
+        <li>Cut high-traffic API response time from <b>~5s to 109ms</b> by fixing N+1 queries (740 → 2 per request), caching and data-access redesign.</li>
+        <li>Built <b>LLM candidate-to-job matching</b> with the OpenAI and Claude APIs, reducing manual screening by ~80%.</li>
+        <li>Built Python + Playwright pipelines processing <b>hundreds of thousands of job postings daily</b>.</li>
+        <li>Centralised audit logging, async email processing, GitHub Actions CI/CD and Docker on AWS.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">Jun 2022 – Sep 2023</div>
+    <div>
+      <h3>Software Developer</h3>
+      <div class="co">Inoffice Pay · FinTech payments</div>
+      <ul>
+        <li>Payment processing and digital mandate backends in Python and PostgreSQL.</li>
+        <li>Strict validation and API contracts so bad requests never reach money movement.</li>
+        <li>React.js screens integrated with the backend APIs.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="tag">Sole developer · live</span>
+      <h3>GUC Manager</h3>
+      <p>Multi-tenant restaurant-operations SaaS, used in production by a paying client.</p>
+      <ul>
+        <li>Single-tenant → multi-tenant with tenant-scoped data and a global permission blocking cross-tenant access</li>
+        <li>Offline-first Electron app: crash-safe on-disk outbox and ordered sync replay</li>
+        <li>Payroll, double-entry inventory ledger, recipe-based stock and a food-cost engine</li>
+        <li>118 automated backend tests; auto-deploy on push</li>
+      </ul>
+      <div class="chips"><span class="chip">Django</span><span class="chip">DRF</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Electron</span></div>
+      <div class="foot">
+        <a href="https://gucmanager.onrender.com" target="_blank" rel="noopener">Live ↗</a>
+        <a href="https://github.com/Bismarck49/gucmanager-case-study" target="_blank" rel="noopener">Case study ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Live</span>
+      <h3>MMTiJobs</h3>
+      <p>A job portal connecting job seekers and employers.</p>
+      <ul>
+        <li>Backend in Django, FastAPI and PostgreSQL with 30+ REST APIs</li>
+        <li>Candidate onboarding, job listings, applications and admin workflows</li>
+        <li>User authentication; React frontend prototype</li>
+      </ul>
+      <div class="chips"><span class="chip">Django</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React</span></div>
+      <div class="foot">
+        <a href="https://www.mmtijobs.com" target="_blank" rel="noopener">Live ↗</a>
+        <a href="https://github.com/sanidhyarc200/Mmtijobs" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="note">🔒 Most of my production code lives in private company and client repositories. I'm happy to walk through architecture and code live in an interview.</div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h4>Backend</h4><div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">DRF</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">Celery</span></div></div>
+    <div><h4>Data</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">SQL tuning</span><span class="chip">Caching</span><span class="chip">Playwright</span></div></div>
+    <div><h4>AI &amp; Cloud</h4><div class="chips"><span class="chip">OpenAI API</span><span class="chip">Claude API</span><span class="chip">Vertex AI</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <p class="big">Hiring a backend engineer? Let's talk.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:paracammando123@gmail.com">paracammando123@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/sanidhya49/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <p style="color:var(--muted);font-size:14px;margin-top:28px">Indore, India · English (C2) · Hindi · German (B1)</p>
+</footer>
+</div>
+
+<script>
+document.getElementById('t').onclick=function(){
+  var r=document.documentElement, dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+};
+</script>
+</body>
+</html>
